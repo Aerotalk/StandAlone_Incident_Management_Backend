@@ -1,0 +1,41 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;NON_KEYWORDS=YEAR,MONTH,VALUE,USER;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+
+jwt:
+  secret: "UnitTestOnly-Strong-256Bit-JWT-Signing-Key-For-ISO27001-Compliance!"
+  access-expiry-ms: 900000
+  refresh-expiry-ms: 604800000
+
+security:
+  encryption-key: "UnitTestOnly-Strong-256Bit-AES-GCM-Encryption-Key-For-Compliance!"
+  cookie-secure: false
+  cookie-same-site: Lax
+  require-admin-mfa: false
+  max-failed-login-attempts: 5
+  account-lock-duration-minutes: 15
+  rate-limit:
+    auth-per-minute: 500
+    api-per-minute: 1000
+
+app:
+  redis:
+    enabled: false
+  seed-demo-data: true
+  allow-bootstrap: false
+  storage:
+    local-dir: ./build/test-local-storage
+
+cloud:
+  s3:
+    enabled: false

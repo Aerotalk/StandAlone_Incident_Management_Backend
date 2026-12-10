@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+    <Properties>
+        <!-- AUD-001 & AUD-018: Structured logs with correlationId MDC and PII masking (no nested {} quantifiers) -->
+        <Property name="DEV_PATTERN">%d{yyyy-MM-dd HH:mm:ss.SSS} [%-5level] [%t] [cid=%X{correlationId}] %c{1.} : %replace{%replace{%msg}{(?i)(password|secret|token|authorization|cookie|panNumber|aadhaarNumber|accountNumber)=[^\s,&quot;]+}{$1=[REDACTED]}}{Bearer\s+[A-Za-z0-9._~+/-]+=*}{Bearer [REDACTED]}%n%throwable</Property>
+    </Properties>
+
+    <Appenders>
+        <Console name="ConsoleDev" target="SYSTEM_OUT">
+            <PatternLayout pattern="${DEV_PATTERN}" />
+        </Console>
+
+        <Console name="ConsoleJson" target="SYSTEM_OUT">
+            <JsonTemplateLayout eventTemplateUri="classpath:EcsLayout.json" />
+        </Console>
+    </Appenders>
+
+    <Loggers>
+        <SpringProfile name="dev,test">
+            <Root level="INFO">
+                <AppenderRef ref="ConsoleDev" />
+            </Root>
+            <Logger name="com.grivetyglobals.invoiceiq" level="INFO" additivity="false">
+                <AppenderRef ref="ConsoleDev" />
+            </Logger>
+        </SpringProfile>
+
+        <SpringProfile name="!dev &amp; !test">
+            <Root level="INFO">
+                <AppenderRef ref="ConsoleJson" />
+            </Root>
+            <Logger name="com.grivetyglobals.invoiceiq" level="INFO" additivity="false">
+                <AppenderRef ref="ConsoleJson" />
+            </Logger>
+        </SpringProfile>
+
+        <Logger name="org.hibernate.SQL" level="WARN" additivity="false">
+            <AppenderRef ref="ConsoleDev" />
+        </Logger>
+        <Logger name="org.hibernate.orm.jdbc.bind" level="WARN" additivity="false">
+            <AppenderRef ref="ConsoleDev" />
+        </Logger>
+    </Loggers>
+</Configuration>
