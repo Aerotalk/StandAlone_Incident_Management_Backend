@@ -1,24 +1,89 @@
-.gradle
+# =============================================================================
+# Backend .gitignore — Spring Boot 3 / Java 21 / Gradle
+# =============================================================================
+
+### Gradle ###
+.gradle/
 build/
 !gradle/wrapper/gradle-wrapper.jar
 !**/src/main/**/build/
 !**/src/test/**/build/
+gradle-app.setting
+.gradletasknamecache
 
-### IDE ###
+### Compiled Java & JVM Artifacts ###
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+!gradle/wrapper/gradle-wrapper.jar
+hs_err_pid*
+replay_pid*
+*.hprof
+*.heapdump
+
+### Test, Coverage & Embedded DB Artifacts ###
+target/
+out/
+bin/
+coverage/
+jacoco/
+test-results/
+test_out.txt
+*.db
+*.mv.db
+*.trace.db
+
+### IDEs & Editors ###
+# IntelliJ IDEA
 .idea/
 *.iws
 *.iml
 *.ipr
-out/
-.vscode/
-bin/
 
-### Secrets, Logs & Local Artifacts (AUD-006) ###
+# Eclipse / STS
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache
+
+# VS Code
+.vscode/*
+!.vscode/extensions.json
+
+# NetBeans
+nbproject/private/
+nbbuild/
+nbdist/
+.nb-gradle/
+
+### Secrets, Local Config, Logs & Runtime Storage (AUD-006) ###
 .env
 .env.*
 !.env.example
+!.env.template
+application-local.yml
+application-local.yaml
+application-local.properties
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+*.crt
 cookies.txt
-*.log
 logs/
+*.log
+*.log.*
 local-storage/
-test_out.txt
+uploads/
+tmp/
+
+### Operating System ###
+.DS_Store
+Thumbs.db
+Desktop.ini
